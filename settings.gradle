@@ -13,3 +13,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "GiroszkopGrafikon"
 include ':app'
+include ':lebego-ko'
