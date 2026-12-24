@@ -23,10 +23,14 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
       - name: Rename
-        run: cp app/build/outputs/apk/debug/app-debug.apk GiroszkopGrafikon.apk
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk GiroszkopGrafikon.apk
+          cp lebego-ko/build/outputs/apk/debug/lebego-ko-debug.apk LebegoKo.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Giroszkop grafikon ${{ github.run_number }}
-          files: GiroszkopGrafikon.apk
+          files: |
+            GiroszkopGrafikon.apk
+            LebegoKo.apk
           make_latest: true
